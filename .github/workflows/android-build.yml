@@ -72,6 +72,15 @@ jobs:
       - name: Verify project structure
         run: python3 -m unittest discover -s tests -v
 
+      - name: Inspect Android SDK and Godot settings
+        run: |
+          set -euo pipefail
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+          find "$ANDROID_SDK_ROOT/platforms" -maxdepth 2 -name android.jar -print
+          find "$ANDROID_SDK_ROOT/build-tools" -maxdepth 2 -name aapt -print
+          find "$ANDROID_SDK_ROOT/ndk" -maxdepth 2 -name source.properties -print
+          grep -n 'export/android' "$HOME/.config/godot/editor_settings-4.3.tres"
+
       - name: Import and validate project
         run: |
           set -euo pipefail
