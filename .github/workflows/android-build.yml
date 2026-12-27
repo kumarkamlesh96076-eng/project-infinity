@@ -81,7 +81,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p build
-          godot --headless --verbose --path . --export-debug "Android" build/PROJECT-INFINITY_VIKALPA_STUDIO.apk 2>&1 | tee build/export.log
+          godot --headless --verbose --install-android-build-template --path . --export-debug "Android" build/PROJECT-INFINITY_VIKALPA_STUDIO.apk 2>&1 | tee build/export.log
 
       - name: Verify APK output
         run: test -s build/PROJECT-INFINITY_VIKALPA_STUDIO.apk
