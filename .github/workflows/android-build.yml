@@ -59,7 +59,6 @@ jobs:
             -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 \
             -dname "CN=Android Debug,O=VIKALPA STUDIO,C=US"
           sed -i 's|keystore/debug=.*|keystore/debug="'"$HOME"'/.android/debug.keystore"|g' export_presets.cfg
-          sed -i 's|package/signed=false|package/signed=true|g' export_presets.cfg
 
       - name: Configure Godot Android SDK
         run: |
