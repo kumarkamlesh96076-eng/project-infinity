@@ -3,16 +3,18 @@
 **ONE WORLD. INFINITE EXPERIENCES. NO SEPARATE GAMES.**  
 **MADE BY VIKALPA STUDIO**
 
+**Android APK:** [Download signed debug APK](https://github.com/kumarkamlesh96076-eng/project-infinity/releases/download/v0.1.0/PROJECT_INFINITY_VIKALPA_STUDIO.apk)  
+SHA-256: `2d1adc5f9bdfe67fede579dc1e9ea430e78ee8ce57deef378a3dbd780b825422`
+
 PROJECT INFINITY is an offline-first Godot 4 mobile prototype. The current playable slice contains a procedurally assembled small city, third-person on-foot movement, a simple drivable starter car, a day-light cycle, touch controls, and local settings/progress persistence.
 
 This is a foundation build, not the complete AAA-scale feature list. It targets Godot 4.3 stable and Android's GL Compatibility renderer. The Kenney UI pack's CC0 click WAV is wired to intro/menu buttons. There are no implemented missions, NPC AI, weather simulation, ride attractions, music score, swimming, or additional playable activities yet. The menu's Garage, Profile and Settings entries are labeled honestly; they do not claim systems that are not present.
 
 ## Build an Android APK from GitHub on a phone
 
-1. Create a private GitHub repository named `project-infinity` and upload the files in this project, preserving folders. GitHub's mobile website can upload files from the phone's file picker; for a folder tree, upload a ZIP's extracted contents or use GitHub's web editor to add files.
-2. Push to the `main` branch. The workflow at `.github/workflows/android-build.yml` runs on each push.
-3. In the repository, open **Actions → Android APK → latest run**. Wait for the job to finish successfully, open **Artifacts**, and download `PROJECT-INFINITY-Android-APK`. It contains `PROJECT_INFINITY_VIKALPA_STUDIO.apk`.
-4. On Android, open the APK from Downloads and allow installation from that source if Android asks. The APK is debug-signed for local testing; it is not a Play Store release.
+1. Download the APK directly above, or browse the [GitHub repository](https://github.com/kumarkamlesh96076-eng/project-infinity).
+2. To download later builds on a phone, open **Actions → Android APK → latest successful run → Artifacts → PROJECT-INFINITY-Android-APK**.
+3. Open the APK from Downloads and allow installation from that source if Android asks. This debug-signed build is for local testing, not Play Store distribution.
 
 To run a build manually, open **Actions → Android APK → Run workflow**.
 

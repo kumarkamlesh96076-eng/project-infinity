@@ -18,5 +18,6 @@ Local Android APK `build/PROJECT_INFINITY_VIKALPA_STUDIO.apk` now builds with Go
 - Repository created and pushed to `https://github.com/kumarkamlesh96076-eng/project-infinity`.
 - Android export's missing ETC2/ASTC texture import setting was identified and enabled; the same condition caused the earlier generic export configuration failures.
 - Local Godot 4.3 export now produces a 48 MB, debug-signed APK. APK signature verification and package metadata checks pass.
-- GitHub Actions is updated to use the same Godot 4.3/API 34 configuration and verifies the APK signature before uploading.
+- GitHub Actions run `52128213176` succeeded using Godot 4.3 / Android API 34. Its APK passed signature/package verification and was uploaded as the `PROJECT-INFINITY-Android-APK` artifact.
+- The verified artifact was published as the `v0.1.0` GitHub release asset. SHA-256: `2d1adc5f9bdfe67fede579dc1e9ea430e78ee8ce57deef378a3dbd780b825422`.
 - The public Google Drive project archive could not be downloaded because `drive.google.com` DNS resolution failed in the session.
