@@ -1,11 +1,16 @@
 extends Control
 
 const WORLD_SCENE := "res://scenes/world.tscn"
+const UI_CLICK_SOUND: AudioStream = preload("res://assets/audio/ui/click1.wav")
 var content: VBoxContainer
 var intro_label: Label
 var skip_button: Button
+var ui_audio: AudioStreamPlayer
 
 func _ready() -> void:
+	ui_audio = AudioStreamPlayer.new()
+	ui_audio.stream = UI_CLICK_SOUND
+	add_child(ui_audio)
 	_build_backdrop()
 	if GameState.intro_seen:
 		_show_menu()
@@ -34,6 +39,7 @@ func _play_intro() -> void:
 	intro_label.modulate.a = 0.0
 	add_child(intro_label)
 	skip_button = _make_button("SKIP INTRO", Vector2(0.78, 0.9))
+	skip_button.pressed.connect(_play_ui_click)
 	skip_button.pressed.connect(_show_menu)
 	_sequence_intro()
 
@@ -99,8 +105,12 @@ func _show_menu() -> void:
 		var button := Button.new()
 		button.text = item[0]
 		button.custom_minimum_size = Vector2(340, 42)
+		button.pressed.connect(_play_ui_click)
 		button.pressed.connect(item[1])
 		content.add_child(button)
+
+func _play_ui_click() -> void:
+	ui_audio.play()
 
 func _make_label(text: String, size: int, color: Color) -> Label:
 	var label := Label.new()

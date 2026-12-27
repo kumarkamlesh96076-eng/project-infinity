@@ -17,6 +17,8 @@ func _initialize() -> void:
 		failures.append("project.godot does not reference startup scene")
 	if not project_text.contains("config/name=\"PROJECT INFINITY\""):
 		failures.append("project name is missing")
+	if not bool(ProjectSettings.get_setting("rendering/textures/vram_compression/import_etc2_astc", false)):
+		failures.append("Android ETC2/ASTC texture import must be enabled")
 
 	if failures.is_empty():
 		print("PROJECT INFINITY validation: PASS")

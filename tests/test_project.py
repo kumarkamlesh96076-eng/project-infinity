@@ -42,6 +42,12 @@ class ProjectStructureTests(unittest.TestCase):
         )
         for name in names:
             self.assertTrue((ROOT / "assets/audio" / name).is_file(), f"missing bundled audio: {name}")
+        self.assertTrue((ROOT / "assets/audio/ui/click1.wav").is_file())
+        self.assertTrue((ROOT / "assets/audio/ui/LICENSE.txt").is_file())
+
+    def test_android_astc_texture_import_is_enabled(self):
+        project = (ROOT / "project.godot").read_text(encoding="utf-8")
+        self.assertIn("textures/vram_compression/import_etc2_astc=true", project)
 
     def test_expected_project_directories_exist(self):
         for directory in (

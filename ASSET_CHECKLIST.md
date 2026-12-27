@@ -4,7 +4,7 @@ Legend: `[x]` integrated and verified in project; `[ ]` not downloaded/integrate
 
 - [x] Procedural starter city geometry (in `scripts/world.gd`; no external asset dependency)
 - [x] Procedural starter car (in `scripts/world.gd`; no external asset dependency)
-- [x] Kenney UI Audio — cloned and integrated to `assets/audio/ui/`
+- [x] Kenney UI Audio — CC0 pack cloned into `assets/audio/ui/`; `click1.wav` plays on intro and menu button presses
 - [x] Eight bundled offline WAV effects/ambience — generated locally and stored in `assets/audio/`
 - [ ] Kenney City Kit (Commercial) — download page/host not accessed successfully
 - [ ] Kenney City Kit (Suburban) — download page/host not accessed successfully
@@ -26,4 +26,4 @@ Legend: `[x]` integrated and verified in project; `[ ]` not downloaded/integrate
 - [ ] All Poly Haven PBR texture packs — public host DNS/network access unavailable
 - [ ] All listed OpenGameArt and cinematic/music packs — public host DNS/network access unavailable
 
-No downloaded assets have been added. Third-party downloads remain optional and must be checked against their source licenses before use.
+Only the Kenney UI SFX set is an external downloaded pack currently in the project. Its CC0 license is retained at `assets/audio/ui/LICENSE.txt`; the menu uses its click sound. Other third-party downloads remain optional and are not represented as present.

@@ -5,14 +5,14 @@
 
 PROJECT INFINITY is an offline-first Godot 4 mobile prototype. The current playable slice contains a procedurally assembled small city, third-person on-foot movement, a simple drivable starter car, a day-light cycle, touch controls, and local settings/progress persistence.
 
-This is a foundation build, not the complete AAA-scale feature list. The workflow currently includes a Godot 4.4.1 Android fallback after repeated Godot 4.3 export diagnostics. There are no implemented missions, NPC AI, weather simulation, ride attractions, audio score, swimming, or additional playable activities yet. The menu's Garage, Profile and Settings entries are labeled honestly; they do not claim systems that are not present.
+This is a foundation build, not the complete AAA-scale feature list. It targets Godot 4.3 stable and Android's GL Compatibility renderer. The Kenney UI pack's CC0 click WAV is wired to intro/menu buttons. There are no implemented missions, NPC AI, weather simulation, ride attractions, music score, swimming, or additional playable activities yet. The menu's Garage, Profile and Settings entries are labeled honestly; they do not claim systems that are not present.
 
 ## Build an Android APK from GitHub on a phone
 
 1. Create a private GitHub repository named `project-infinity` and upload the files in this project, preserving folders. GitHub's mobile website can upload files from the phone's file picker; for a folder tree, upload a ZIP's extracted contents or use GitHub's web editor to add files.
 2. Push to the `main` branch. The workflow at `.github/workflows/android-build.yml` runs on each push.
-3. In the repository, open **Actions → Android APK → latest run**. Wait for the job to finish successfully, open **Artifacts**, and download `project-infinity-android-<run number>`. The APK is included as `PROJECT_INFINITY.apk`.
-4. On Android, open the APK from Downloads and allow installation from that source if Android asks. This debug APK is unsigned for Play Store distribution and is intended for local testing.
+3. In the repository, open **Actions → Android APK → latest run**. Wait for the job to finish successfully, open **Artifacts**, and download `PROJECT-INFINITY-Android-APK`. It contains `PROJECT_INFINITY_VIKALPA_STUDIO.apk`.
+4. On Android, open the APK from Downloads and allow installation from that source if Android asks. The APK is debug-signed for local testing; it is not a Play Store release.
 
 To run a build manually, open **Actions → Android APK → Run workflow**.
 
@@ -26,7 +26,7 @@ The camera is third-person. Save data is stored locally in Godot's `user://` dir
 
 ## Development and checks
 
-The Android Actions workflow installs Godot 4.4.1, runs the Python project-structure checks, imports resources, performs a headless project startup check, exports an APK and verifies it exists before uploading it.
+The Android Actions workflow installs Godot 4.3 stable, Java 17 and Android API 34/build tools; it imports assets, runs Python and Godot validation, exports a signed APK, verifies its APK signature and package metadata, then uploads it.
 
 For a local check with Python: `python3 -m unittest discover -s tests -v`. To run the game, open this folder in Godot 4.4.1 and press Play.
 
@@ -45,5 +45,6 @@ All current world geometry is procedural and authored in GDScript. No downloaded
 | Starter car entry, exit and arcade steering | Implemented |
 | On-screen joystick and action buttons | Implemented |
 | Local save for intro preference and basic progress | Implemented |
-| Android APK | Not verified yet; GitHub Actions must complete a successful export |
+| Android APK | Locally built and verified as a signed APK; GitHub Actions artifact pending |
+| Kenney UI audio | CC0 `click1.wav` downloaded and used for intro/menu button presses |
 | NPCs, full open world, missions, activities, advanced vehicle physics, audio, weather | Not implemented |
