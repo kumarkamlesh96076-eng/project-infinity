@@ -5,7 +5,7 @@
 
 PROJECT INFINITY is an offline-first Godot 4 mobile prototype. The current playable slice contains a procedurally assembled small city, third-person on-foot movement, a simple drivable starter car, a day-light cycle, touch controls, and local settings/progress persistence.
 
-This is a foundation build, not the complete AAA-scale feature list. Godot 4.3-compatible project files are included. There are no implemented missions, NPC AI, weather simulation, ride attractions, audio score, swimming, or additional playable activities yet. The menu's Garage, Profile and Settings entries are labeled honestly; they do not claim systems that are not present.
+This is a foundation build, not the complete AAA-scale feature list. The workflow currently includes a Godot 4.4.1 Android fallback after repeated Godot 4.3 export diagnostics. There are no implemented missions, NPC AI, weather simulation, ride attractions, audio score, swimming, or additional playable activities yet. The menu's Garage, Profile and Settings entries are labeled honestly; they do not claim systems that are not present.
 
 ## Build an Android APK from GitHub on a phone
 
