@@ -67,7 +67,11 @@ jobs:
           SETTINGS="$HOME/.config/godot/editor_settings-4.3.tres"
           sed -i "s|export/android/java_sdk_path = \".*\"|export/android/java_sdk_path = \"$JAVA_HOME\"|" "$SETTINGS"
           sed -i "s|export/android/android_sdk_path = \".*\"|export/android/android_sdk_path = \"$ANDROID_SDK_ROOT\"|" "$SETTINGS"
-          sed -i "s|export/android/ndk_path = \".*\"|export/android/ndk_path = \"$ANDROID_SDK_ROOT/ndk/25.2.9519653\"|" "$SETTINGS"
+          if grep -q 'export/android/ndk_path' "$SETTINGS"; then
+            sed -i "s|export/android/ndk_path = \".*\"|export/android/ndk_path = \"$ANDROID_SDK_ROOT/ndk/25.2.9519653\"|" "$SETTINGS"
+          else
+            echo "export/android/ndk_path = \"$ANDROID_SDK_ROOT/ndk/25.2.9519653\"" >> "$SETTINGS"
+          fi
 
       - name: Verify project structure
         run: python3 -m unittest discover -s tests -v
